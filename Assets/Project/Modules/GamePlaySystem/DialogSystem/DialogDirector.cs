@@ -10,6 +10,14 @@ namespace GameFramework.GameplaySystem.DialogSystem
     public class DialogDirector : MonoBehaviour
     {
         #region 单例实现
+        
+        #endregion
+
+        #region 触发对话节点
+        public void TriggerDialogNode(DialogNode dialogNode)
+        {
+            
+        }
         #endregion
     }
 }

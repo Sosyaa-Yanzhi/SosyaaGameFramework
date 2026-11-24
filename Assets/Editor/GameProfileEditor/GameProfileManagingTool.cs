@@ -1,7 +1,9 @@
 
 using System.Collections.Generic;
+using System.Linq;
 using GameFramework.Profile;
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -88,6 +90,22 @@ namespace GameFramework.Editor.GameProfile
             {
                 // 显示对话弹窗
                 ShowDeleteProfileDialogWindow();
+            };
+            #endregion
+
+            #region 4. 通过按钮预览存档数据表
+            var showTableButton = rootVisualElement.Q<Button>("button-showtable");
+            var dataSOObjectField = rootVisualElement.Q<ObjectField>("objectfield-dataSOfield");
+
+            dataSOObjectField.objectType = typeof(GameProfileMap);
+
+            showTableButton.clicked += () =>
+            {
+                if (dataSOObjectField.value == null)
+                {
+                    return;
+                }
+                CreateMapVeiwTable(dataSOObjectField.value as GameProfileMap);
             };
             #endregion
         }
@@ -203,6 +221,70 @@ namespace GameFramework.Editor.GameProfile
                 _deleteProfileDialog.style.display = DisplayStyle.None;
                 isDeleteDialogPoped = false;
             };
+        }
+        #endregion
+    
+        #region 预览存档数据表
+        void CreateMapVeiwTable(GameProfileMap dataMap)
+        {
+            var tableScrollView = rootVisualElement.Q<ScrollView>("scrollview-tableview");
+
+            // 清空原有项
+            var nameTitleLabel = tableScrollView.Q<Label>("label-tableveiw-name");
+            var descriptionTitleLabel = tableScrollView.Q<Label>("label-tableveiw-description");
+            var valueTitleLabel = tableScrollView.Q<Label>("label-tableveiw-value");
+
+            List<Label> labels = tableScrollView.Query<Label>().ToList();
+            foreach (var label in labels)
+            {
+                if (label == nameTitleLabel || label == descriptionTitleLabel || label == valueTitleLabel)
+                {
+                    continue;
+                }
+                tableScrollView.Remove(label);
+            }
+
+            // 逐行创建表格
+            for (int i = 0 ; i < dataMap.profileDatasList.Count ; i++)
+            {
+                ProfileData profileData = dataMap.profileDatasList[i].value;
+
+                var nameLabel = CreateLabelInTable(profileData.ProfileDataName);
+                var descriptionLabel = CreateLabelInTable();
+                var valueLabel = CreateLabelInTable(profileData.ProfileDataValue);
+
+                var newVisualElement = new VisualElement();
+                newVisualElement.name = $"visualelement-tablebiew{i}";
+                newVisualElement.style.flexDirection = FlexDirection.Row;
+                
+                newVisualElement.Add(nameLabel);
+                newVisualElement.Add(descriptionLabel);
+                newVisualElement.Add(valueLabel);
+                
+                tableScrollView.Add(newVisualElement);
+            }
+        }
+
+        Label CreateLabelInTable(string text = "")
+        {
+            var newLable = new Label(text);
+            newLable.style.maxHeight = 44f;
+            newLable.style.minHeight = 44f;
+            newLable.style.maxWidth = 250f;
+            newLable.style.minWidth = 90f;
+            newLable.style.width = 90f;
+            newLable.style.borderTopWidth = 1f; newLable.style.borderBottomWidth = 1f;
+            newLable.style.borderLeftWidth = 1f; newLable.style.borderRightWidth = 1f;
+            newLable.style.borderTopColor = Color.white; newLable.style.borderBottomColor = Color.white;
+            newLable.style.borderLeftColor = Color.white; newLable.style.borderRightColor = Color.white;
+            newLable.style.color = Color.white;
+            newLable.style.marginTop = 0f; newLable.style.marginBottom = 0f;
+            newLable.style.marginLeft = 0f; newLable.style.marginRight = 0f;
+            newLable.style.whiteSpace = WhiteSpace.Normal;
+            newLable.style.width = 90;
+
+
+            return newLable;
         }
         #endregion
     }

@@ -30,5 +30,15 @@ namespace GameFramework.GameplaySystem.DialogSystem
         /// </summary>
         [Header("后续对话节点")]
         public List<DialogNode> nextDialogNodes;
+
+        /// <summary>
+        /// 当对话节点被触发事件
+        /// </summary>
+        public Action<DialogNode> OnDialogNodeTriggered;
+
+        /// <summary>
+        /// 当对话节点结束/退出事件
+        /// </summary>
+        public Action<DialogNode> OnDialogNodeEnd;
     }
 }
