@@ -44,6 +44,9 @@ Inventory 系统负责 UI 网格容器中的物品拖拽、网格匹配、放置
 
 - 场景需要启用 `EventSystem`，Canvas 需要配置 `GraphicRaycaster`。
 - 容器的可交互区域需要可被 UI 射线命中的 Graphic；若希望空隙区域也能触发指针事件，可在容器根节点添加透明 Image 并启用 Raycast Target。
+- 物品根节点需要同时挂有 `Item` 和 `InteractableComp`（`Item` 通过 `GetComponent<InteractableComp>()` 获取它）。在物品子层级中，至少要有一个鼠标可命中的 UI `Graphic`（如 Image），并启用其 `Raycast Target`。EventSystem 命中该子级 Graphic 后，会沿 Transform 父级查找拖拽事件处理器，因此根节点上的 `InteractableComp` 可以处理子级网格区域开始的拖拽；`InventorySlot` 本身不负责拖拽，也不需要给父节点设置额外的检测范围或碰撞体。
+- 若物品根节点的 Image 关闭了 `Raycast Target`，子级 Graphic 仍可独立接收射线命中；但如果根节点及子级所有 Graphic 都不接收射线，鼠标就无法命中物品来启动拖拽。检查物品子级的 `Image > Raycast Target` 和 `CanvasGroup > Blocks Raycasts`。
+- `Item.detectDistance` 是拖拽时锚点与容器网格之间的候选吸附距离，不是鼠标命中或拖拽启动范围；调大它不会扩大可点击区域。
 - 物品的 `CanvasGroup.blocksRaycasts` 应在非拖拽时保持原设置。若物品配置了 CanvasGroup，`InteractableComp` 会在拖拽期间临时关闭 `blocksRaycasts`，结束后恢复原值。
 - 物品上的 `pivotSlot` 必须属于该物品的网格层级；若锚点缺失或不属于物品，启动时会记录错误。
 

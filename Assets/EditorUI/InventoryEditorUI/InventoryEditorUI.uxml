@@ -1,4 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
+    <ui:Label tabindex="-1" text="网格生成工具" parse-escape-sequences="true" display-tooltip-when-elided="true" style="-unity-text-align: middle-center; -unity-font-style: bold; color: rgb(255, 255, 255); font-size: 21px; border-bottom-color: rgb(255, 255, 255); border-bottom-width: 3px;" />
     <ui:VisualElement name="visualelement-config" style="flex-grow: 1; height: 130px; max-height: 130px; min-height: 130px; border-bottom-width: 5px; border-bottom-color: rgba(255, 255, 255, 0.41);">
         <uie:ObjectField label="父级物体&#10;" name="objectfield-parentobject" style="max-height: 35px; width: 259px; min-height: 35px; height: 35px; -unity-font-style: bold; color: rgb(255, 255, 255);" />
         <ui:VisualElement name="visualelement-compconfig" style="flex-grow: 1; flex-direction: row; max-height: 35px; min-height: 35px;">

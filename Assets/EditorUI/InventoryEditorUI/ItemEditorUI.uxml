@@ -1,0 +1,23 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
+    <ui:VisualElement name="visualelement-root" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0.66);">
+        <ui:Label tabindex="-1" text="物品编辑器" parse-escape-sequences="true" display-tooltip-when-elided="true" name="label-editortitle" style="-unity-font-style: bold; font-size: 17px; color: rgb(255, 255, 255); border-bottom-color: rgb(255, 255, 255); border-bottom-width: 5px; -unity-text-align: middle-center;" />
+        <ui:Label tabindex="-1" text="物品网格管理" parse-escape-sequences="true" display-tooltip-when-elided="true" name="label-itemslotsmanagement" style="-unity-font-style: bold; color: rgb(255, 255, 255); -unity-text-align: middle-left; background-color: rgba(98, 105, 0, 0.59); border-bottom-width: 3px; border-bottom-color: rgb(231, 255, 0);" />
+        <uie:ObjectField label="待处理物品对象" name="objectfield-item" style="height: 33px; -unity-font-style: normal; color: rgb(255, 255, 255);" />
+        <ui:VisualElement name="visualelement-functionalbutton" style="flex-grow: 1; height: 162px; max-height: 37px; flex-direction: row-reverse;">
+            <ui:Button text="隐藏/显示所选网格" parse-escape-sequences="true" display-tooltip-when-elided="true" name="button-hideorshowslot" style="-unity-font-style: normal; color: rgb(0, 0, 0); border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px; font-size: 10px;" />
+            <ui:Button text="全选网格" parse-escape-sequences="true" display-tooltip-when-elided="true" name="button-selectallslots" style="-unity-font-style: normal; color: rgb(0, 0, 0); border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px;" />
+            <ui:Button text="清空选中" parse-escape-sequences="true" display-tooltip-when-elided="true" name="button-clearselected" style="-unity-font-style: normal; color: rgb(0, 0, 0); border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px;" />
+        </ui:VisualElement>
+        <ui:Label tabindex="-1" text="物品网格预览：" parse-escape-sequences="true" display-tooltip-when-elided="true" name="label-slotpreview" style="color: rgb(255, 255, 255);" />
+        <ui:ScrollView name="scrollview-slotpreview" style="height: 144px; background-color: rgba(90, 90, 90, 0.75);" />
+        <ui:Label tabindex="-1" text="物品网格自动化生成" parse-escape-sequences="true" display-tooltip-when-elided="true" name="label-autocreate" style="color: rgb(255, 255, 255); -unity-font-style: bold; border-bottom-width: 3px; border-bottom-color: rgb(0, 121, 255); background-color: rgba(0, 72, 144, 0.5);" />
+        <uie:ObjectField label="物品父级对象" name="objectfield-parentobject" style="height: 30px; color: rgb(255, 255, 255); -unity-font-style: normal; -unity-text-align: middle-left;" />
+        <uie:ObjectField label="物品图标Image" name="objectfield-itemicon" style="height: 27px; color: rgb(255, 255, 255); -unity-text-align: middle-left;" />
+        <uie:ColorField label="网格颜色" value="#FF0000FF" name="colorfield-slotcolor" style="color: rgb(255, 255, 255);" />
+        <ui:VisualElement name="visualelement-functionalbutton-autocreate" style="flex-grow: 1; flex-direction: row-reverse; height: 112px; max-height: 35px;">
+            <ui:Button text="生成网格" parse-escape-sequences="true" display-tooltip-when-elided="true" name="button-generateslot" style="border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px;" />
+        </ui:VisualElement>
+        <ui:Label tabindex="-1" text="网格生成预览：" parse-escape-sequences="true" display-tooltip-when-elided="true" name="label-slotpreciew-autocreate" style="color: rgb(255, 255, 255);" />
+        <ui:ScrollView name="scrollview-slotpreview-autocreate" style="height: 111px; -unity-background-image-tint-color: rgb(0, 0, 0); background-color: rgba(78, 78, 78, 0.76);" />
+    </ui:VisualElement>
+</ui:UXML>
