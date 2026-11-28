@@ -10,20 +10,6 @@ using GameFramework.GameplaySystem.InventorySystem;
 
 namespace GameFramework.Editor.Inventory
 {
-    public class InventorySlotButton
-    {
-        public Button _slotElement;
-        public Vector2 _slotRelativePosition;
-        public bool isSlotSelected;
-
-        public InventorySlotButton(Button newButton , Vector2 newPosition , bool newBoolean = false)
-        {
-            _slotElement = newButton;
-            _slotRelativePosition = newPosition;
-            isSlotSelected = newBoolean;
-        }
-    }
-
     public class InventoryEditor : EditorWindow
     {
         [SerializeField] private VisualTreeAsset editorVisualTreeAsset;
@@ -342,19 +328,11 @@ namespace GameFramework.Editor.Inventory
         }
 
         #region 网格状态变更
-        void ChangeSlotButtonState(InventorySlotButton inventorySlotButton , bool newState)
+        public void ChangeSlotButtonState(InventorySlotButton inventorySlotButton , bool newState)
         {
             selectedSlotButtons.RemoveAll(slotButton => slotButton == inventorySlotButton);
-            inventorySlotButton.isSlotSelected = newState;
-            if (!newState)
-            {
-                inventorySlotButton._slotElement.style.backgroundColor = new StyleColor(new Color32(188 , 188 , 188 , 255));
-            }
-            else
-            {
-                selectedSlotButtons.Add(inventorySlotButton);
-                inventorySlotButton._slotElement.style.backgroundColor = new StyleColor(new Color32(4 , 160 , 0 , 255));
-            }
+            inventorySlotButton.ApplyButtonSelectionState(newState);
+            if (newState) selectedSlotButtons.Add(inventorySlotButton);;
         }
         #endregion
 
