@@ -52,6 +52,7 @@ namespace GameFramework.Editor.Inventory
             var clearSelectedButton = rootVisualElement.Q<Button>("button-clearselected");
             var selectAllButton = rootVisualElement.Q<Button>("button-selectallslots");
             var hideShowButton = rootVisualElement.Q<Button>("button-hideorshowslot");
+            var deleteSlotButton = rootVisualElement.Q<Button>("button-deleteslot");
             
             // ObjectField
             var itemObjectField = rootVisualElement.Q<UnityEditor.UIElements.ObjectField>("objectfield-item");
@@ -163,17 +164,55 @@ namespace GameFramework.Editor.Inventory
                 }
             };
             #endregion
+
+            #region 删除选中网格
+            deleteSlotButton.clicked += () =>
+            {
+                if (itemObjectField.value == null || existedSlotButtons.Count <= 0)
+                {
+                    return;
+                }
+                var itemComp = (itemObjectField.value as GameObject).GetComponent<Item>();
+                if (itemComp == null)
+                {
+                    Debug.LogError("无法执行操作：未能获取 Item 组件！");
+                    return;
+                }
+
+                var selectedSlotPositions = new HashSet<Vector2>(
+                    existedSlotButtons
+                        .Where(button => button.isSlotSelected)
+                        .Select(button => button._slotRelativePosition));
+
+                for (int i = 0 ; i < itemComp.itemSlots.Count ; i++)
+                {
+                    var slot = itemComp.itemSlots[i];
+                    if (slot != null && selectedSlotPositions.Contains(slot.slotPosition))
+                    {
+                        itemComp.itemSlots.Remove(slot);
+                        DestroyImmediate(slot.gameObject);
+                    }
+                }
+            };
+            #endregion
         }
 
-        #region PreviewItemSlots
+        #region 显示预览网格
         void PreviewItemSlots(Item item)
         {
+            var slotPreviewScrollView = rootVisualElement.Q<ScrollView>("scrollview-slotpreview");
+            if (slotPreviewScrollView == null)
+            {
+                Debug.LogError("无法显示网格预览：未找到槽位预览 ScrollView！");
+                return;
+            }
+
+            slotPreviewScrollView.contentContainer.Clear();
+
             if (item == null || item.itemSlots == null || item.itemSlots.Count == 0)
             {
                 return;
             }
-
-            var slotPreviewScrollView = rootVisualElement.Q<ScrollView>("scrollview-slotpreview");
 
             // 根据坐标升序对网格进行排序
             List<InventorySlot> tempList = item.itemSlots
@@ -249,6 +288,16 @@ namespace GameFramework.Editor.Inventory
                     searchCount++;
                 }
             }
+        }
+        #endregion
+
+        #region 自动化生成物品网格
+        /// <summary>
+        /// 根据物品图标/图片的尺寸生成网格，由于此限制，大多数情况下只会生成矩阵排布的网格
+        /// </summary>
+        void AutoCreateItemSlot()
+        {
+            
         }
         #endregion
     }
