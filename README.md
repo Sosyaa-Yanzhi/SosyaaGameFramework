@@ -22,7 +22,7 @@
 | 背包 | `Assets/Project/Modules/GamePlaySystem/InventorySystem` | UI 网格背包、物品拖拽、网格匹配和占用状态管理。详见[背包系统说明](Assets/Project/Modules/GamePlaySystem/InventorySystem/README.md)。 |
 | 任务 | `Assets/Project/Modules/GamePlaySystem/MissionSystem` | 任务节点、任务类型数据及任务管理组件。 |
 | UI | `Assets/Project/Modules/UI` | 主菜单、设置滑块、UI 配置数据和通用交互组件；部分目录保留为后续扩展位置。 |
-| 编辑器工具 | `Assets/Editor` | 背包网格编辑工具和存档数据管理工具。 |
+| 编辑器工具 | `Assets/Editor` | 背包网格编辑工具和存档数据管理工具。背包网格工具说明见 [Inventory 网格编辑器说明](Assets/Editor/InventoryEditor/README.md)。 |
 
 ## 项目结构
 
@@ -48,5 +48,6 @@ ProjectSettings/             # Unity 项目设置
 
 - 各模块位于 `Assets/Project/Modules` 下，可按需阅读、集成或修改。
 - 背包模块的网格配置、拖拽流程和场景要求见[背包系统说明](Assets/Project/Modules/GamePlaySystem/InventorySystem/README.md)。
+- 网格编辑器和物品编辑器的使用流程见 [Inventory 网格编辑器说明](Assets/Editor/InventoryEditor/README.md)。
 - 对话模块尚未提供示例或测试结果，不应视为已验证可直接使用的功能。
 - 项目包含 Unity Test Framework 依赖；具体模块是否经过验证，请以对应测试和实际运行结果为准。
