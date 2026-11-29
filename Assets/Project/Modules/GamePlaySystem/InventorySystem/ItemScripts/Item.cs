@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using UnityEngine;
 using GameFramework.UI;
 using UnityEngine.EventSystems;
+using System.Linq;
 
 
 namespace GameFramework.GameplaySystem.InventorySystem
@@ -93,6 +94,19 @@ namespace GameFramework.GameplaySystem.InventorySystem
         {
             itemSlots.Clear();
             itemSlots.AddRange(GetComponentsInChildren<InventorySlot>(true));
+            if (itemSlots.Count > 0 && (pivotSlot == null || !itemSlots.Contains(pivotSlot)))
+            {
+                InventorySlot nearestSlot = itemSlots
+                    .Where(slot => slot != null)
+                    .OrderBy(slot =>
+                        slot.slotPosition == Vector2.zero
+                            ? 0f
+                            : slot.slotPosition.sqrMagnitude)
+                    .FirstOrDefault();
+
+                pivotSlot = nearestSlot;
+            }
+
             if (itemSlots.Count == 0 || pivotSlot == null || !itemSlots.Contains(pivotSlot))
             {
                 Debug.LogError($"{name} 的物品网格列表为空，或锚点网格不属于该物品。", this);

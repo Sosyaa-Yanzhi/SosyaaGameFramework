@@ -270,9 +270,32 @@ namespace GameFramework.Editor.Inventory
                     var slotComp = newSlotObject.GetComponent<InventorySlot>();
                     if (slotComp != null)
                     {
-                        slotComp.slotPosition = selectedSlotButton._slotRelativePosition;
+                        slotComp.slotPosition = new Vector2(
+                            selectedSlotButton._slotRelativePosition.x - pivotX,
+                            pivotY - selectedSlotButton._slotRelativePosition.y
+                        );
                         slotComp.bIsSlotMatched = false;
                     }
+                }
+
+                var itemComp = parentobject.transform.GetComponent<Item>();
+                if (itemComp != null && itemComp.pivotSlot == null)
+                {
+                    itemComp.itemSlots.Clear();
+                    itemComp.itemSlots.AddRange(itemComp.GetComponentsInChildren<InventorySlot>(true));
+
+                    InventorySlot pivotSlot = itemComp.itemSlots.FirstOrDefault(slot =>
+                        slot != null && slot.slotPosition == Vector2.zero);
+
+                    if (pivotSlot == null)
+                    {
+                        pivotSlot = itemComp.itemSlots
+                            .Where(slot => slot != null)
+                            .OrderBy(slot => slot.slotPosition.sqrMagnitude)
+                            .FirstOrDefault();
+                    }
+
+                    itemComp.pivotSlot = pivotSlot;
                 }
             };
             #endregion

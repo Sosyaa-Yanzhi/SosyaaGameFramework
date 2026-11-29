@@ -14,11 +14,13 @@
         <ui:Label tabindex="-1" text="物品网格自动化生成" parse-escape-sequences="true" display-tooltip-when-elided="true" name="label-autocreate" style="color: rgb(255, 255, 255); -unity-font-style: bold; border-bottom-width: 3px; border-bottom-color: rgb(0, 121, 255); background-color: rgba(0, 72, 144, 0.5);" />
         <uie:ObjectField label="物品父级对象" name="objectfield-parentobject" style="height: 30px; color: rgb(255, 255, 255); -unity-font-style: normal; -unity-text-align: middle-left;" />
         <uie:ObjectField label="物品图标Image" name="objectfield-itemicon" style="height: 27px; color: rgb(255, 255, 255); -unity-text-align: middle-left;" />
+        <uie:ObjectField label="网格预制体" name="objectfield-inventoryslotprefab" style="height: 27px; -unity-font-style: normal; color: rgb(255, 255, 255);" />
         <uie:ColorField label="网格颜色" value="#FF0000FF" name="colorfield-slotcolor" style="color: rgb(255, 255, 255);" />
         <ui:VisualElement name="visualelement-functionalbutton-autocreate" style="flex-grow: 1; flex-direction: row-reverse; height: 112px; max-height: 35px;">
             <ui:Button text="生成网格" parse-escape-sequences="true" display-tooltip-when-elided="true" name="button-generateslot" style="border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px;" />
+            <ui:Button text="预览网格" parse-escape-sequences="true" display-tooltip-when-elided="true" name="button-previewslot-autocreate" style="border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px;" />
         </ui:VisualElement>
         <ui:Label tabindex="-1" text="网格生成预览：" parse-escape-sequences="true" display-tooltip-when-elided="true" name="label-slotpreciew-autocreate" style="color: rgb(255, 255, 255);" />
-        <ui:ScrollView name="scrollview-slotpreview-autocreate" style="height: 111px; -unity-background-image-tint-color: rgb(0, 0, 0); background-color: rgba(78, 78, 78, 0.76);" />
+        <ui:ScrollView name="scrollview-slotpreview-autocreate" style="height: 220px; -unity-background-image-tint-color: rgb(0, 0, 0); background-color: rgba(78, 78, 78, 0.76);" />
     </ui:VisualElement>
 </ui:UXML>
