@@ -1,46 +1,44 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using GameFramework.Character;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using XLua;
 
 namespace GameFramework.Character.Player
 {
     public class PlayerActions : MonoBehaviour , ICharacterAction
     {
-        public void Move(InputAction.CallbackContext ctx)
+        [Header("Lua脚本文件路径")]
+        public string _scriptPath = "Assets/Project/Modules/Character/Player/PlayerActions.lua";
+
+        private LuaEnv _luaEnv = new LuaEnv();
+
+        private Action _onLuaUpdate;
+
+        public void BindPlayerActions()
         {
-            Debug.Log("玩家输入反馈-执行：Player Move");
+            _luaEnv.AddLoader((ref string filePath) =>
+            {
+                filePath = _scriptPath;
+                if (System.IO.File.Exists(filePath))
+                {
+                    return System.IO.File.ReadAllBytes(filePath);
+                }
+                return null;
+            });
+
+            _luaEnv.DoString("require 'PlayerActions'");
+
+            _luaEnv.DoString("BindActions()");
+
+            _onLuaUpdate = _luaEnv.Global.Get<Action>("OnUpdate");
         }
 
-        public void Jump(InputAction.CallbackContext ctx)
+        void Update()
         {
-            Debug.Log("玩家输入反馈-执行：Player Jump");
-        }
-
-        public void Sprint(InputAction.CallbackContext ctx)
-        {
-            Debug.Log("玩家输入反馈-执行：Player Sprint");
-        }
-
-        public void Attack(InputAction.CallbackContext ctx)
-        {
-            Debug.Log("玩家输入反馈-执行：Player Attack");
-        }
-
-        public void Aim(InputAction.CallbackContext ctx)
-        {
-            Debug.Log("玩家输入反馈-执行：Player Aim");
-        }
-
-        public void Reload(InputAction.CallbackContext ctx)
-        {
-            Debug.Log("玩家输入反馈-执行：Player Reload");
-        }
-
-        public void Interact(InputAction.CallbackContext ctx)
-        {
-            Debug.Log("玩家输入反馈-执行：Player Interact");
+            _onLuaUpdate?.Invoke();
         }
     }
 }

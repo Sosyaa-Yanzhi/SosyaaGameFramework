@@ -30,7 +30,7 @@
                     "id": "52fb5159-0f55-4228-acc6-27c107d59049",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "",
+                    "interactions": "Tap,Hold",
                     "initialStateCheck": false
                 },
                 {
@@ -39,7 +39,7 @@
                     "id": "3b7e34b8-83d1-40a6-b015-29034f7468c8",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "",
+                    "interactions": "Tap,Hold",
                     "initialStateCheck": false
                 },
                 {
@@ -48,7 +48,7 @@
                     "id": "cbb3184d-49d3-438c-bf97-f6c43a1d1a7e",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "",
+                    "interactions": "Tap",
                     "initialStateCheck": false
                 },
                 {
@@ -57,7 +57,7 @@
                     "id": "f9dbb503-b895-40dd-a16c-ecd558b953df",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "",
+                    "interactions": "Tap",
                     "initialStateCheck": false
                 },
                 {
@@ -66,7 +66,16 @@
                     "id": "4ccbc802-9b08-4b13-a484-b6c9ad7c871b",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "",
+                    "interactions": "Tap",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "PlayerCrouch",
+                    "type": "Button",
+                    "id": "16bb354a-cee0-4372-88e5-93f7b0f53dc0",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Tap",
                     "initialStateCheck": false
                 }
             ],
@@ -189,6 +198,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "PlayerInteract",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "bdc80e90-284f-4f76-8c6e-6ac51000d47a",
+                    "path": "<Keyboard>/c",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PlayerCrouch",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

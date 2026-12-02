@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace GameFramework.Character
 {
+    [CreateAssetMenu(menuName = "ScriptableObject/Character" , fileName = "NewCharacterDataSO")]
     public class CharacterDataSO : ScriptableObject
     {
         [Header("最大生命值")]
