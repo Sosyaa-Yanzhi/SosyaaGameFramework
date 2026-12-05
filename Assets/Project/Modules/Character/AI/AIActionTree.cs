@@ -11,6 +11,45 @@ namespace GameFramework.Character.AI
     /// </summary>
     public class AIActionTree : MonoBehaviour
     {
-        
+        [Header("承载的AIActionSlot")]
+        public List<AIActionSlot> aiActionSlots = new List<AIActionSlot>();
+
+        [Header("当前所预选中的AIActionSlot的编号")]
+        [SerializeField]private int _currentSlotIndex = 0;
+        [Header("当前所预选中的AIActionSlot")]
+        [SerializeField]private AIActionSlot _currentSlot;
+
+        #region 获取动作槽
+        public AIActionSlot GetActionSlot(int targetIndex)
+        {
+            foreach (var actionSlot in aiActionSlots)
+            {
+                if (actionSlot.slotIndex == targetIndex)
+                {
+                    return actionSlot;
+                }
+            }
+            return null;
+        }
+        #endregion
+
+        #region 选中动作槽
+        public void SelectActionSlot(int targetIndex)
+        {
+            var targetSlot = GetActionSlot(targetIndex);
+            if (targetSlot != null)
+            {
+                _currentSlotIndex = targetSlot.slotIndex;
+                _currentSlot = targetSlot;
+            }
+        }
+        #endregion
+
+        #region 激活 / 中止选中的动作槽
+        public void SetSlotActive(bool activeState)
+        {
+            
+        }
+        #endregion
     }
 }

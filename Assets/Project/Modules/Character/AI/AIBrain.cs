@@ -10,6 +10,7 @@ namespace GameFramework.Character.AI
     /// </summary>
     public class AIBrain : MonoBehaviour
     {
-        
+        [Header("当前所指定的AI行为树")]
+        public AIActionTree _actionTree;
     }
 }

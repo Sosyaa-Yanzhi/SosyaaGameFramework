@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
+    <ui:VisualElement name="visualelement-rootelement" style="flex-grow: 1; background-color: rgba(90, 90, 90, 0.65);">
+        <uie:ObjectField label=".lua 源码文件" name="objectfield-sourcefile" style="height: 27px; color: rgb(255, 255, 255); -unity-font-style: bold;" />
+        <uie:ObjectField label="待替换lua脚本TextAsset" name="objectfield-textassetfile" style="height: 27px; color: rgb(255, 255, 255); -unity-font-style: bold;" />
+        <ui:Toggle label="创建新文件后删除原有代替换文件" name="toggle-deleteoldfile" style="-unity-font-style: bold; color: rgb(255, 255, 255); cursor: initial; flex-direction: row;" />
+        <ui:VisualElement name="visualelement-functionalbutton" style="flex-grow: 1; flex-direction: row-reverse; align-items: center;">
+            <ui:Button text="创建新文件" parse-escape-sequences="true" display-tooltip-when-elided="true" name="button-createnewfile" style="border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px; height: 34px; -unity-text-align: middle-center;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
