@@ -3,25 +3,25 @@ local playerObejct = CS.UnityEngine.GameObject.FindWithTag("Player")
 local playerInputComp = playerObejct:GetComponent(typeof(CS.GameFramework.Character.Player.PlayerInput))
 
 if playerInputComp == nil then
-    CS.UnityEngine.Debug.LogError("Player Error: 无法获取到 PlayerInput 脚本组件")
-    return
+    error("Player Error: 无法获取到 PlayerInput 脚本组件")
 end
 
 local playerTransformComp = playerObejct:GetComponent(typeof(CS.UnityEngine.Transform))
 if playerTransformComp == nil then
-    CS.UnityEngine.Debug.LogError("PlayerError: 无法获取玩家对象 Transform 组件")
-    return
+    error("PlayerError: 无法获取玩家对象 Transform 组件")
 end
 
 -- 读取玩家 InputAction 列表
 local _inputActionList = playerInputComp.playerInputActions
 
 if _inputActionList == nil then
-    CS.UnityEngine.Debug.LogError("Player Error: 无法获取到 PlayerInput.playerInputActions")
-    return
+    error("Player Error: 无法获取到 PlayerInput.playerInputActions")
 end
 
 local playerMoveComp = playerObejct:GetComponent(typeof(CS.GameFramework.Character.MoveComponent)) -- 获取玩家移动组件
+if (playerMoveComp == nil) then
+    error("Player Error: 无法获取到 MoveComponent")
+end
 
 -- 获取玩家属性
 local _maxMoveSpeed = playerMoveComp:GetMaxMoveSpeed()
