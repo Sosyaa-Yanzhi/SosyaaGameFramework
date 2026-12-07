@@ -18,6 +18,8 @@ namespace GameFramework.Character.Player
         public string _folderPath = "Assets";
         [Header("入口脚本文件路径")]
         public string entryScriptPath;
+        [Header("玩家数据SO")]
+        public CharacterDataSO playerDataSO;
 
         private LuaEnv _luaEnv = new LuaEnv();
         private PlayerInput playerInputComp;
@@ -25,7 +27,21 @@ namespace GameFramework.Character.Player
 
         void OnEnable()
         {
-            
+            if (playerDataSO == null)
+            {
+                Debug.LogError("Player Error: 未能获取 CharacterDataSO");
+                return;
+            }
+
+            playerInputComp = GetComponent<PlayerInput>();
+            if (playerInputComp != null)
+            {
+                playerInputComp.InitializePlayerInput();
+            }
+            else
+            {
+                Debug.LogWarning("Player Warning: 未能获取 PlayerInput 脚本组件。");
+            }
 
             _luaEnv.AddLoader((ref string moduleName) =>
             {
@@ -44,16 +60,6 @@ namespace GameFramework.Character.Player
                 return;
             }
             _luaEnv.DoString(System.IO.File.ReadAllText(entryScriptPath), "PlayerControl");
-
-            playerInputComp = GetComponent<PlayerInput>();
-            if (playerInputComp != null)
-            {
-                playerInputComp.InitializePlayerInput();
-            }
-            else
-            {
-                Debug.LogWarning("Player Warning: 未能获取 PlayerInput 脚本组件。");
-            }
             
             _luaEnv.DoString("OnPlayerEnable()");
 

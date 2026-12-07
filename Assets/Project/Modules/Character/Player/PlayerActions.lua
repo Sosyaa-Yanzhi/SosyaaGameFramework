@@ -1,19 +1,31 @@
 -- 玩家全局状态：由 InitializePlayer 初始化，并供行为函数共享。
 local Player = {
+    -- 组件
     GameObject = nil,
     Input = nil,
     Transform = nil,
     InputActions = nil,
     Controller = nil,
+    PlayerController = nil,
     MoveAction = nil,
+    DataSO = nil,
+    
+    -- 水平移动
     MaxMoveSpeed = 5,
     MinMoveSpeed = 2,
-    CurrentMoveSpeed = 0,
+    CurrentHorizontalSpeed = 0,
     TargetSpeed = 0,
-    DeltaSpeed = 0.9
+    DeltaSpeed = 0.9,
+
+    -- 垂直移动
+    CurrentVerticalSpeed = 0,
+    IsGrounded = false,
+    JumpSpeed = 2,
+    Gravity = -9.81
 }
 
 function Player.InitializePlayer()
+    -- 各项组件初始化
     Player.GameObject = CS.UnityEngine.GameObject.FindWithTag("Player")
     if Player.GameObject == nil then
         error("Player Error: 无法找到 Player 标签的游戏对象")
@@ -39,12 +51,28 @@ function Player.InitializePlayer()
         error("Player Error: 无法获取到 CharacterController 组件")
     end
 
+    Player.PlayerController = Player.GameObject:GetComponent(typeof(CS.GameFramework.Character.Player.PlayerController))
+    if Player.PlayerController == nil then
+        error("Player Error: 无法获取到 PlayerController 组件")
+    end
+
+    Player.DataSO = Player.PlayerController.playerDataSO
+    if Player.DataSO == nil then
+        error("Player Error: lua脚本无法获取 PlayerController.playerDataSO")
+    end
+
+    -- 基础运动初始化
     Player.MoveAction = Player.Input:GetAction("Player", "PlayerMove")
     if Player.MoveAction == nil then
         error("Player Error: 无法获取到 Player/PlayerMove InputAction")
     end
 
-    Player.TargetSpeed = Player.MinMoveSpeed
+    -- 各项数值初始化
+    Player.MaxMoveSpeed = Player.DataSO.maxMoveSpeed
+    Player.MinMoveSpeed = Player.DataSO.minMoveSpeed
+    Player.DeltaSpeed = Player.DataSO.deltaSpeed
+    Player.TargetSpeed = 0
+    Player.CurrentHorizontalSpeed = 0
 
     CS.UnityEngine.Debug.Log("MaxSpeed:"..Player.MaxMoveSpeed.."\nMinSpeed:"..Player.MinMoveSpeed)
 end
@@ -65,35 +93,66 @@ function Player.BindActions()
     Player.Input:RegisterCanceled(SprintAction, function()
         Player.EndSprint(Player.MinMoveSpeed)
     end)
+    
+    local JumpAction = Player.Input:GetAction("Player" , "PlayerJump")
+    if JumpAction == nil then
+        error("Player Error: 无法获取 PlayerJump Action")
+    end
+    Player.Input:RegisterStarted(JumpAction , function()
+        Player.Jump()
+    end)
 end
 
 -- 玩家移动行为
-function Player.Move(value, currentSpeed)
-    local moveDirection = CS.UnityEngine.Vector3(value.x, 0, value.y)
-    Player.Transform.position =
-    Player.Transform.position + CS.UnityEngine.Time.deltaTime * currentSpeed * moveDirection
+function Player.Move(value, horizontalSpeed)
+    local deltaTime = CS.UnityEngine.Time.deltaTime
+    
+    -- 水平位移
+    local direction = CS.UnityEngine.Vector3(value.x , 0 , value.y)
+    local horizontal = direction * horizontalSpeed * deltaTime
+
+    if Player.IsGrounded and Player.CurrentVerticalSpeed < 0 then
+        Player.CurrentVerticalSpeed = -2 -- 向下小速度防止悬空
+    end
+
+    -- 重力累加
+    Player.CurrentVerticalSpeed = Player.CurrentVerticalSpeed + Player.Gravity * deltaTime
+    local vertical = CS.UnityEngine.Vector3(0 , Player.CurrentVerticalSpeed * deltaTime , 0)
+
+    -- 执行一次Move
+    local flags = Player.Controller:Move(horizontal + vertical)
+
+    -- 着地检测
+    Player.IsGrounded = (flags == CS.UnityEngine.CollisionFlags.Below)
+    if Player.IsGrounded and Player.CurrentVerticalSpeed < 0 then
+        Player.CurrentVerticalSpeed = 0
+    end
 end
 
-function Player.Sprint(targetSpeed)
-    Player.TargetSpeed = targetSpeed
+function Player.Sprint(targetHorizontalSpeed)
+    Player.TargetSpeed = targetHorizontalSpeed
 end
 
-function Player.EndSprint(targetSpeed)
-    Player.TargetSpeed = targetSpeed
+function Player.EndSprint(targetHorizontalSpeed)
+    Player.TargetSpeed = targetHorizontalSpeed
 end
 
 function Player.Jump()
+    if Player.IsGrounded then
+        Player.CurrentVerticalSpeed = Player.JumpSpeed
+        Player.IsGrounded = false
+    end
 end
 
-function Player.Crouch(targetSpeed)
-    Player.TargetSpeed = targetSpeed
+function Player.Crouch(targetHorizontalSpeed)
+    Player.TargetSpeed = targetHorizontalSpeed
 end
 
 function Player.Attack()
 end
 
-function Player.Aim(targetSpeed)
-    Player.TargetSpeed = targetSpeed
+function Player.Aim(targetHorizontalSpeed)
+    Player.TargetSpeed = targetHorizontalSpeed
 end
 
 function Player.Interact()

@@ -14,9 +14,7 @@ function OnPlayerDisable()
 end
 
 function OnUpdate()
-    -- 更新目标速度
-    
-
+    Player.CurrentMoveSpeed = CS.UnityEngine.Mathf.Lerp(Player.CurrentMoveSpeed , Player.TargetSpeed , Player.DeltaSpeed)
     local moveValue = Player.Input:ReadVector2(Player.MoveAction);
     Player.Move(moveValue , Player.CurrentMoveSpeed)
 end
