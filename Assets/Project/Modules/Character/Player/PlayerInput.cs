@@ -28,7 +28,7 @@ namespace GameFramework.Character.Player
         /// </summary>
         public List<InputAction> playerInputActions;
 
-        void OnEnable()
+        public void InitializePlayerInput()
         {
             playerInputActionMap = _currentAsset.FindActionMap(_playerInputActionMapName);
             if (playerInputActionMap == null)
@@ -39,16 +39,6 @@ namespace GameFramework.Character.Player
             playerInputActionMap.Enable();
 
             playerInputActions = playerInputActionMap.actions.ToList();
-
-            PlayerActions playerActions = GetComponent<PlayerActions>();
-            if (playerActions != null)
-            {
-                playerActions.BindPlayerActions();
-            }
-            else
-            {
-                Debug.LogWarning("Player Warning: 无法获取 PlayerActions 脚本组件");
-            }
         }
 
         void OnDisable()

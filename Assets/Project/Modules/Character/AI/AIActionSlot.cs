@@ -44,8 +44,8 @@ namespace GameFramework.Character.AI
         }
         #endregion
 
-        #region 激活动作槽
-        public void ActiveActionSlot()
+        #region 开始执动作
+        public void StartAction()
         {
             
         }

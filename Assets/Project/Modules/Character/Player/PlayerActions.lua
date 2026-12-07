@@ -1,85 +1,102 @@
--- PlayerActions.lua
-local playerObejct = CS.UnityEngine.GameObject.FindWithTag("Player")
-local playerInputComp = playerObejct:GetComponent(typeof(CS.GameFramework.Character.Player.PlayerInput))
+-- 玩家全局状态：由 InitializePlayer 初始化，并供行为函数共享。
+local Player = {
+    GameObject = nil,
+    Input = nil,
+    Transform = nil,
+    InputActions = nil,
+    Controller = nil,
+    MoveAction = nil,
+    MaxMoveSpeed = 5,
+    MinMoveSpeed = 2,
+    CurrentMoveSpeed = 0,
+    TargetSpeed = 0,
+    DeltaSpeed = 0.9
+}
 
-if playerInputComp == nil then
-    error("Player Error: 无法获取到 PlayerInput 脚本组件")
+function Player.InitializePlayer()
+    Player.GameObject = CS.UnityEngine.GameObject.FindWithTag("Player")
+    if Player.GameObject == nil then
+        error("Player Error: 无法找到 Player 标签的游戏对象")
+    end
+
+    Player.Input = Player.GameObject:GetComponent(typeof(CS.GameFramework.Character.Player.PlayerInput))
+    if Player.Input == nil then
+        error("Player Error: 无法获取到 PlayerInput 脚本组件")
+    end
+
+    Player.Transform = Player.GameObject:GetComponent(typeof(CS.UnityEngine.Transform))
+    if Player.Transform == nil then
+        error("Player Error: 无法获取玩家对象 Transform 组件")
+    end
+
+    Player.InputActions = Player.Input.playerInputActions
+    if Player.InputActions == nil then
+        error("Player Error: 无法获取到 PlayerInput.playerInputActions")
+    end
+
+    Player.Controller = Player.GameObject:GetComponent(typeof(CS.UnityEngine.CharacterController))
+    if Player. Controller == nil then
+        error("Player Error: 无法获取到 CharacterController 组件")
+    end
+
+    Player.MoveAction = Player.Input:GetAction("Player", "PlayerMove")
+    if Player.MoveAction == nil then
+        error("Player Error: 无法获取到 Player/PlayerMove InputAction")
+    end
+
+    Player.TargetSpeed = Player.MinMoveSpeed
+
+    CS.UnityEngine.Debug.Log("MaxSpeed:"..Player.MaxMoveSpeed.."\nMinSpeed:"..Player.MinMoveSpeed)
 end
 
-local playerTransformComp = playerObejct:GetComponent(typeof(CS.UnityEngine.Transform))
-if playerTransformComp == nil then
-    error("PlayerError: 无法获取玩家对象 Transform 组件")
-end
+function Player.BindActions()
+    if Player.Input == nil then
+        error("Player Error: 请先调用 InitializePlayer 初始化玩家")
+    end
 
--- 读取玩家 InputAction 列表
-local _inputActionList = playerInputComp.playerInputActions
+    local SprintAction = Player.Input:GetAction("Player", "PlayerSprint")
+    if SprintAction == nil then
+        error("Player Error: 无法获取到 Player/PlayerSprint InputAction")
+    end
 
-if _inputActionList == nil then
-    error("Player Error: 无法获取到 PlayerInput.playerInputActions")
-end
-
-local playerMoveComp = playerObejct:GetComponent(typeof(CS.GameFramework.Character.MoveComponent)) -- 获取玩家移动组件
-if (playerMoveComp == nil) then
-    error("Player Error: 无法获取到 MoveComponent")
-end
-
--- 获取玩家属性
-local _maxMoveSpeed = playerMoveComp:GetMaxMoveSpeed()
-local _minMoveSpeed = playerMoveComp:GetMinMoveSpeed()
-local _currentMoveSpeed = playerMoveComp:GetCurrentMoveSpeed()
-local _targetSpeed = 0
-
--- 获取玩家行为
-local MoveAction = playerInputComp:GetAction("Player" , "PlayerMove")
-
--- 行为绑定
-function BindActions()
-    local SprintAction = playerInputComp:GetAction("Player" , "PlayerSprint")
-    playerInputComp:RegisterStarted(SprintAction , function ()
-        Sprint(_maxMoveSpeed)
+    Player.Input:RegisterStarted(SprintAction, function()
+        Player.Sprint(Player.MaxMoveSpeed)
     end)
-    playerInputComp:RegisterCanceled(SprintAction , function ()
-        EndSprint(_minMoveSpeed)
+    Player.Input:RegisterCanceled(SprintAction, function()
+        Player.EndSprint(Player.MinMoveSpeed)
     end)
 end
 
--- 玩家行为逻辑
--- 移动
-function Move(value , speed)
-    local moveDirection = CS.UnityEngine.Vector3(value.x , 0 , value.y)
-
-    playerTransformComp.position = 
-    playerTransformComp.position + CS.UnityEngine.Time.deltaTime * speed * moveDirection
+-- 玩家移动行为
+function Player.Move(value, currentSpeed)
+    local moveDirection = CS.UnityEngine.Vector3(value.x, 0, value.y)
+    Player.Transform.position =
+    Player.Transform.position + CS.UnityEngine.Time.deltaTime * currentSpeed * moveDirection
 end
 
-function Sprint(targetSpeed)
-    _targetSpeed = targetSpeed
+function Player.Sprint(targetSpeed)
+    Player.TargetSpeed = targetSpeed
 end
 
-function EndSprint(targetSpeed)
-    _targetSpeed = targetSpeed
+function Player.EndSprint(targetSpeed)
+    Player.TargetSpeed = targetSpeed
 end
 
--- 跳跃
-function Jump()
-    
+function Player.Jump()
 end
 
--- 下蹲
-function Crouch(targetSpeed)
-    _targetSpeed = targetSpeed
+function Player.Crouch(targetSpeed)
+    Player.TargetSpeed = targetSpeed
 end
 
--- 攻击
-function Attack()
-    
+function Player.Attack()
 end
 
-function Aim(targetSpeed)
-    _targetSpeed = targetSpeed
+function Player.Aim(targetSpeed)
+    Player.TargetSpeed = targetSpeed
 end
 
--- 交互
-function Interact()
-    
+function Player.Interact()
 end
+
+return Player
