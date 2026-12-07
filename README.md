@@ -16,7 +16,7 @@
 | 角色 | `Assets/Project/Modules/Character` | 玩家输入、角色动作接口及动作实现；`AI` 目录目前没有实现脚本。 |
 | 核心 | `Assets/Project/Modules/Core` | 事件总线、输入键及基础数据类型、可序列化字典。 |
 | 管理器 | `Assets/Project/Modules/Managers` | 游戏状态、输入和场景管理相关组件。 |
-| 存档 | `Assets/Project/Modules/Profile` | 存档数据映射，以及 JSON、XML、二进制格式的读写实现。 |
+| 存档 | `Assets/Project/Modules/Profile` | 存档数据映射，以及 JSON、XML、二进制格式的读写实现。详见[Profile 存档工作流](Assets/Project/Modules/Profile/README.md)。 |
 | 成就 | `Assets/Project/Modules/GamePlaySystem/AchievementSystem` | 成就数据和管理组件。 |
 | 对话 | `Assets/Project/Modules/GamePlaySystem/DialogSystem` | 对话节点和对话管理器初始代码；未提供示例，尚未测试。 |
 | 背包 | `Assets/Project/Modules/GamePlaySystem/InventorySystem` | UI 网格背包、物品拖拽、网格匹配和占用状态管理。详见[背包系统说明](Assets/Project/Modules/GamePlaySystem/InventorySystem/README.md)。 |
@@ -47,6 +47,7 @@ ProjectSettings/             # Unity 项目设置
 ## 使用说明
 
 - 各模块位于 `Assets/Project/Modules` 下，可按需阅读、集成或修改。
+- 存档字段类型校验、三种外层文件格式及 List/Dictionary 字段值的 JSON 约定见 [Profile 存档工作流](Assets/Project/Modules/Profile/README.md)。
 - 背包模块的网格配置、拖拽流程和场景要求见[背包系统说明](Assets/Project/Modules/GamePlaySystem/InventorySystem/README.md)。
 - 网格编辑器和物品编辑器的使用流程见 [Inventory 网格编辑器说明](Assets/Editor/InventoryEditor/README.md)。
 - 对话模块尚未提供示例或测试结果，不应视为已验证可直接使用的功能。
