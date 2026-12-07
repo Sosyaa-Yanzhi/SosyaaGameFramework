@@ -1,0 +1,34 @@
+{
+  "profileType": 1,
+  "profileName": "BulletData",
+  "profileDatasList": [
+    {
+      "key": "5.56mm",
+      "value": {
+        "ProfileDataName": "5.56mm",
+        "ProfileDataType": 4,
+        "ProfileDataValue": "{\"3000\":\"25\"}"
+      }
+    },
+    {
+      "key": "7.62mm",
+      "value": {
+        "ProfileDataName": "7.62mm",
+        "ProfileDataType": 4,
+        "ProfileDataValue": "{\"2500\":\"30\"}"
+      }
+    },
+    {
+      "key": ".45mm",
+      "value": {
+        "ProfileDataName": ".45mm",
+        "ProfileDataType": 4,
+        "ProfileDataValue": "{\"2000\":\"20\"}"
+      }
+    }
+  ],
+  "profileFileType": 0,
+  "profileFilePath": "Assets/ProfileFiles/BulletData.json",
+  "name": "BulletData",
+  "hideFlags": 0
+}

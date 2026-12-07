@@ -76,12 +76,12 @@ namespace GameFramework.Profile
         #region 存档表写入
         public void WriteProfileToFile(GameProfileMap profileMap_toWrite)
         {
-            // 若存档路径重复，直接返回
-            if (gameProfiles.Any(p => p.profileFilePath == profileMap_toWrite.profileFilePath))
-            {
-                Debug.LogError($"{profileMap_toWrite.profileName}保存失败！存档路径重复！");
-                return;
-            }
+            // // 若存档路径重复，直接返回
+            // if (gameProfiles.Any(p => p.profileFilePath == profileMap_toWrite.profileFilePath))
+            // {
+            //     Debug.LogError($"{profileMap_toWrite.profileName}保存失败！存档路径重复！");
+            //     return;
+            // }
 
             // 如果路径为空，直接返回
             if (string.IsNullOrEmpty(profileMap_toWrite.profileFilePath))
@@ -115,6 +115,8 @@ namespace GameFramework.Profile
             }
 
             gameProfiles.Add(profileMap_toWrite);
+
+            Debug.Log($"写入文件成功，路径：{profileMap_toWrite.profileFilePath}");
         }   
         #endregion
 
@@ -122,6 +124,7 @@ namespace GameFramework.Profile
         public void SaveGameProfiles(GameProfileMap GameProfile_toSave)
         {
             WriteProfileToFile(GameProfile_toSave);
+            Debug.Log($"保存文件成功，路径：{GameProfile_toSave.profileFilePath}");
         }
         #endregion
     }

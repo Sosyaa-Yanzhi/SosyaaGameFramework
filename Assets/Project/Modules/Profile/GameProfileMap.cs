@@ -189,7 +189,15 @@ namespace GameFramework.Profile
                     }
                     case DataType.Dictionary:
                     {
-                        if (!profileData.ProfileDataValue.StartsWith("<") || !profileData.ProfileDataValue.EndsWith(">"))
+                        try
+                        {
+                            if (JsonConvert.DeserializeObject<Dictionary<string, object>>(profileData.ProfileDataValue) == null)
+                            {
+                                Debug.LogError($"{profileName}保存失败！数据内容同{profileData.ProfileDataType}类型不符！");
+                                return false;
+                            }
+                        }
+                        catch (JsonException)
                         {
                             Debug.LogError($"{profileName}保存失败！数据内容同{profileData.ProfileDataType}类型不符！");
                             return false;
@@ -198,7 +206,15 @@ namespace GameFramework.Profile
                     }
                     case DataType.List:
                     {
-                        if (!profileData.ProfileDataValue.StartsWith("[") || !profileData.ProfileDataValue.EndsWith("]") || !profileData.ProfileDataValue.Contains(","))
+                        try
+                        {
+                            if (JsonConvert.DeserializeObject<List<object>>(profileData.ProfileDataValue) == null)
+                            {
+                                Debug.LogError($"{profileName}保存失败！数据内容同{profileData.ProfileDataType}类型不符！");
+                                return false;
+                            }
+                        }
+                        catch (JsonException)
                         {
                             Debug.LogError($"{profileName}保存失败！数据内容同{profileData.ProfileDataType}类型不符！");
                             return false;
