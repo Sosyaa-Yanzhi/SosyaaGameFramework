@@ -21,7 +21,17 @@ local Player = {
     CurrentVerticalSpeed = 0,
     IsGrounded = false,
     JumpSpeed = 2,
-    Gravity = -9.81
+    Gravity = -9.81,
+
+    -- 动画组件
+    Animator = nil,
+
+    IsAiming = false,
+
+    -- Crouch 动画参数
+    BodyHeight = 1,
+    TargetBodyHieght = 1,
+    IsCrouching = false
 }
 
 function Player.InitializePlayer()
@@ -61,6 +71,11 @@ function Player.InitializePlayer()
         error("Player Error: lua脚本无法获取 PlayerController.playerDataSO")
     end
 
+    Player.Animator = Player.GameObject:GetComponentInChildren(typeof(CS.UnityEngine.Animator))
+    if Player.Animator == nil then
+        CS.UnityEngine.Debug.LogWarning("Player Warning: 无法获取 Animator 组件")
+    end
+
     -- 基础运动初始化
     Player.MoveAction = Player.Input:GetAction("Player", "PlayerMove")
     if Player.MoveAction == nil then
@@ -77,6 +92,7 @@ function Player.InitializePlayer()
     CS.UnityEngine.Debug.Log("MaxSpeed:"..Player.MaxMoveSpeed.."\nMinSpeed:"..Player.MinMoveSpeed)
 end
 
+-- 绑定角色Action
 function Player.BindActions()
     if Player.Input == nil then
         error("Player Error: 请先调用 InitializePlayer 初始化玩家")
@@ -86,7 +102,6 @@ function Player.BindActions()
     if SprintAction == nil then
         error("Player Error: 无法获取到 Player/PlayerSprint InputAction")
     end
-
     Player.Input:RegisterStarted(SprintAction, function()
         Player.Sprint(Player.MaxMoveSpeed)
     end)
@@ -100,6 +115,22 @@ function Player.BindActions()
     end
     Player.Input:RegisterStarted(JumpAction , function()
         Player.Jump()
+    end)
+
+    local CrouchAction = Player.Input:GetAction("Player" , "PlayerCrouch")
+    if CrouchAction == nil then
+        error("Player Error: 无法获取 PlayerCrouch Action")
+    end
+    Player.Input:RegisterStarted(CrouchAction , function()
+        Player.Crouch()
+    end)
+
+    local AimAction = Player.Input:GetAction("Player" , "PlayerAim")
+    if AimAction == nil then
+        error("Player Error: 无法获取 PlayerAim Action")
+    end
+    Player.Input:RegisterActionCallback(AimAction , function ()
+        Player.Aim()
     end)
 end
 
@@ -129,6 +160,8 @@ function Player.Move(value, horizontalSpeed)
     end
 end
 
+
+-- Player Action 玩家动作（仅进行数据修改，实际动画显示在其他处）
 function Player.Sprint(targetHorizontalSpeed)
     Player.TargetSpeed = targetHorizontalSpeed
 end
@@ -144,18 +177,43 @@ function Player.Jump()
     end
 end
 
-function Player.Crouch(targetHorizontalSpeed)
-    Player.TargetSpeed = targetHorizontalSpeed
+function Player.Crouch()
+    if Player.IsCrouching == true then
+        Player.TargetBodyHieght = 1
+        Player.IsCrouching = false
+    else
+        Player.TargetBodyHieght = 0
+        Player.IsCrouching = true
+    end
 end
 
 function Player.Attack()
 end
 
-function Player.Aim(targetHorizontalSpeed)
-    Player.TargetSpeed = targetHorizontalSpeed
+function Player.Aim()
+    if Player.IsAiming == true then
+        Player.IsAiming = false
+    else
+        Player.IsAiming = true
+    end
 end
 
 function Player.Interact()
+end
+
+
+-- Player Animation 玩家动画（通过调用移动相关数据，控制动画状态机）
+function Player.ApplyMoveAnimation(speed_x , speed_y)
+    Player.Animator:SetFloat("Speed_x" , speed_x)
+    Player.Animator:SetFloat("Speed_y" , speed_y)
+end
+
+function Player.ApplyAimingAnimation(aimingState)
+    Player.Animator:SetBool("isAiming" , aimingState)
+end
+
+function Player.ApplyCrouchAnimation(bodyHeight)
+    Player.Animator:SetFloat("BodyHeight" , bodyHeight)
 end
 
 return Player

@@ -1,2 +1,131 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# ============================================================================
+# Git LFS（大文件存储）
+# ----------------------------------------------------------------------------
+# 本工程 Unity 序列化模式为 Force Text，.unity / .prefab / .mat / .asset 等
+# 均为可合并的 YAML 文本，因此不纳入 LFS；仅二进制资源与原生库纳入 LFS。
+#
+# 新增一条规则：git lfs track "*.xxx"
+# 查看当前规则：git lfs track
+# 查看文件命中规则：git check-attr filter -- <path>
+# ============================================================================
+
+# --- 图片 / 贴图 ---
+*.png  filter=lfs diff=lfs merge=lfs -text
+*.jpg  filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.gif  filter=lfs diff=lfs merge=lfs -text
+*.bmp  filter=lfs diff=lfs merge=lfs -text
+*.tga  filter=lfs diff=lfs merge=lfs -text
+*.tif  filter=lfs diff=lfs merge=lfs -text
+*.tiff filter=lfs diff=lfs merge=lfs -text
+*.psd  filter=lfs diff=lfs merge=lfs -text
+*.psb  filter=lfs diff=lfs merge=lfs -text
+*.exr  filter=lfs diff=lfs merge=lfs -text
+*.hdr  filter=lfs diff=lfs merge=lfs -text
+*.dds  filter=lfs diff=lfs merge=lfs -text
+*.ico  filter=lfs diff=lfs merge=lfs -text
+
+# --- 音频 ---
+*.wav  filter=lfs diff=lfs merge=lfs -text
+*.mp3  filter=lfs diff=lfs merge=lfs -text
+*.ogg  filter=lfs diff=lfs merge=lfs -text
+*.aif  filter=lfs diff=lfs merge=lfs -text
+*.aiff filter=lfs diff=lfs merge=lfs -text
+*.flac filter=lfs diff=lfs merge=lfs -text
+*.m4a  filter=lfs diff=lfs merge=lfs -text
+*.wma  filter=lfs diff=lfs merge=lfs -text
+*.mod  filter=lfs diff=lfs merge=lfs -text
+*.it   filter=lfs diff=lfs merge=lfs -text
+*.s3m  filter=lfs diff=lfs merge=lfs -text
+*.xm   filter=lfs diff=lfs merge=lfs -text
+
+# --- 视频 ---
+*.mp4  filter=lfs diff=lfs merge=lfs -text
+*.mov  filter=lfs diff=lfs merge=lfs -text
+*.avi  filter=lfs diff=lfs merge=lfs -text
+*.mkv  filter=lfs diff=lfs merge=lfs -text
+*.webm filter=lfs diff=lfs merge=lfs -text
+*.wmv  filter=lfs diff=lfs merge=lfs -text
+*.mpg  filter=lfs diff=lfs merge=lfs -text
+*.mpeg filter=lfs diff=lfs merge=lfs -text
+
+# --- 3D 模型 / 美术源文件 ---
+*.fbx  filter=lfs diff=lfs merge=lfs -text
+*.obj  filter=lfs diff=lfs merge=lfs -text
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.max  filter=lfs diff=lfs merge=lfs -text
+*.ma   filter=lfs diff=lfs merge=lfs -text
+*.mb   filter=lfs diff=lfs merge=lfs -text
+*.3ds  filter=lfs diff=lfs merge=lfs -text
+*.dae  filter=lfs diff=lfs merge=lfs -text
+*.dxf  filter=lfs diff=lfs merge=lfs -text
+*.c4d  filter=lfs diff=lfs merge=lfs -text
+*.stl  filter=lfs diff=lfs merge=lfs -text
+*.ply  filter=lfs diff=lfs merge=lfs -text
+*.abc  filter=lfs diff=lfs merge=lfs -text
+*.gltf filter=lfs diff=lfs merge=lfs -text
+*.glb  filter=lfs diff=lfs merge=lfs -text
+
+# --- 字体 ---
+*.ttf  filter=lfs diff=lfs merge=lfs -text
+*.otf  filter=lfs diff=lfs merge=lfs -text
+*.ttc  filter=lfs diff=lfs merge=lfs -text
+*.woff filter=lfs diff=lfs merge=lfs -text
+*.woff2 filter=lfs diff=lfs merge=lfs -text
+
+# --- 文档（二进制）---
+*.pdf  filter=lfs diff=lfs merge=lfs -text
+*.doc  filter=lfs diff=lfs merge=lfs -text
+*.docx filter=lfs diff=lfs merge=lfs -text
+*.xls  filter=lfs diff=lfs merge=lfs -text
+*.xlsx filter=lfs diff=lfs merge=lfs -text
+*.ppt  filter=lfs diff=lfs merge=lfs -text
+*.pptx filter=lfs diff=lfs merge=lfs -text
+
+# --- 压缩包 / 打包产物 ---
+*.zip  filter=lfs diff=lfs merge=lfs -text
+*.7z   filter=lfs diff=lfs merge=lfs -text
+*.rar  filter=lfs diff=lfs merge=lfs -text
+*.gz   filter=lfs diff=lfs merge=lfs -text
+*.tar  filter=lfs diff=lfs merge=lfs -text
+*.unitypackage filter=lfs diff=lfs merge=lfs -text
+*.apk  filter=lfs diff=lfs merge=lfs -text
+*.aab  filter=lfs diff=lfs merge=lfs -text
+*.jar  filter=lfs diff=lfs merge=lfs -text
+
+# --- 原生库 / 二进制（各平台插件，如 xlua）---
+*.dll  filter=lfs diff=lfs merge=lfs -text
+*.so   filter=lfs diff=lfs merge=lfs -text
+*.dylib filter=lfs diff=lfs merge=lfs -text
+*.a    filter=lfs diff=lfs merge=lfs -text
+*.lib  filter=lfs diff=lfs merge=lfs -text
+*.exe  filter=lfs diff=lfs merge=lfs -text
+*.pdb  filter=lfs diff=lfs merge=lfs -text
+*.bundle filter=lfs diff=lfs merge=lfs -text
+
+# macOS 插件包里无扩展名的可执行文件（如 xlua.bundle/Contents/MacOS/xlua）
+Assets/Assets/Plugins/xlua.bundle/Contents/MacOS/xlua filter=lfs diff=lfs merge=lfs -text
+
+# --- Unity 二进制序列化兜底 ---
+# 若后续有资源以 Force Binary 保存（如纹理/网格烘焙产物），取消下面注释
+# *.asset  filter=lfs diff=lfs merge=lfs -text
+# *.bytes  filter=lfs diff=lfs merge=lfs -text
+
+# ============================================================================
+# UnityYAMLMerge（可选，需本机安装 Unity 后启用）
+# 用于 .unity / .prefab / .asset 等 YAML 的场景级智能合并。
+# 启用方式：
+#   git config merge.unityyamlmerge.name "Unity SmartMerge"
+#   git config merge.unityyamlmerge.driver \
+#     "'C:/Program Files/Unity/Hub/Editor/<版本>/Editor/Data/Tools/UnityYAMLMerge.exe' merge -p %O %B %A %A"
+# 然后取消下方注释。
+# ============================================================================
+# *.unity  merge=unityyamlmerge eol=lf
+# *.prefab merge=unityyamlmerge eol=lf
+# *.asset  merge=unityyamlmerge eol=lf
+# *.mat    merge=unityyamlmerge eol=lf
+# *.anim   merge=unityyamlmerge eol=lf
+# *.controller merge=unityyamlmerge eol=lf

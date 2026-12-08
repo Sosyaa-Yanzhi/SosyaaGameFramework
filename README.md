@@ -52,3 +52,25 @@ ProjectSettings/             # Unity 项目设置
 - 网格编辑器和物品编辑器的使用流程见 [Inventory 网格编辑器说明](Assets/Editor/InventoryEditor/README.md)。
 - 对话模块尚未提供示例或测试结果，不应视为已验证可直接使用的功能。
 - 项目包含 Unity Test Framework 依赖；具体模块是否经过验证，请以对应测试和实际运行结果为准。
+
+## Git LFS
+
+工程使用 Git LFS 管理二进制资源（贴图、音频、视频、模型、字体、文档、压缩包、各平台原生库等），
+完整规则见 [`.gitattributes`](.gitattributes)。
+
+首次克隆后在本机初始化一次：
+
+```bash
+git lfs install     # 安装 LFS 钩子与过滤器（推荐全局执行一次）
+git lfs pull        # 拉取 LFS 中的实际文件
+```
+
+常用命令：
+
+- `git lfs track`：查看当前 LFS 跟踪规则。
+- `git check-attr filter -- <路径>`：确认某个文件是否走 LFS（输出 `filter: lfs` 即为走 LFS）。
+- `git lfs track "*.xxx"`：新增类型，会写入 `.gitattributes`，需一并提交。
+- `git lfs ls-files`：列出仓库中已处于 LFS 的文件。
+
+约定：`.unity` / `.prefab` / `.mat` / `.asset` 等使用 Force Text 序列化的 YAML 资源**不**纳入 LFS，
+以保证可 diff、可正常合并；若某资源改为二进制序列化，需为其单独补充规则。

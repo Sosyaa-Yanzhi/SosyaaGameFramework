@@ -17,7 +17,7 @@ namespace GameFramework.Character
         public float maxMoveSpeed = 5f;
         [Header("最小移动速度")]
         public float minMoveSpeed = 0f;
-        [Header("速度每帧增量")]
-        public float deltaSpeed = 0.9f;
+        [Header("平滑变化速率（每秒）")]
+        public float deltaSpeed = 10f;
     }
 }

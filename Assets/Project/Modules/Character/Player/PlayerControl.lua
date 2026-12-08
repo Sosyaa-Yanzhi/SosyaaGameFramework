@@ -14,7 +14,18 @@ function OnPlayerDisable()
 end
 
 function OnUpdate()
-    Player.CurrentMoveSpeed = CS.UnityEngine.Mathf.Lerp(Player.CurrentMoveSpeed , Player.TargetSpeed , Player.DeltaSpeed)
-    local moveValue = Player.Input:ReadVector2(Player.MoveAction);
-    Player.Move(moveValue , Player.CurrentMoveSpeed)
+    local smoothingFactor = Player.DeltaSpeed * CS.UnityEngine.Time.deltaTime
+    Player.CurrentHorizontalSpeed = CS.UnityEngine.Mathf.Lerp(Player.CurrentHorizontalSpeed , Player.TargetSpeed , smoothingFactor)
+    local moveValue = Player.Input:ReadVector2(Player.MoveAction)
+    Player.Move(moveValue , Player.CurrentHorizontalSpeed)
+
+    -- 玩家动画控制
+    local speed_x = Player.CurrentHorizontalSpeed * moveValue.x
+    local speed_y = Player.CurrentHorizontalSpeed * moveValue.y
+    Player.ApplyMoveAnimation(speed_x , speed_y)
+
+    Player.ApplyAimingAnimation(Player.IsAiming)
+
+    Player.BodyHeight = CS.UnityEngine.Mathf.Lerp(Player.BodyHeight , Player.TargetBodyHieght , smoothingFactor)
+    Player.ApplyCrouchAnimation(Player.BodyHeight)
 end

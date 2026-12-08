@@ -17,4 +17,4 @@ MonoBehaviour:
   defaultHealth: 100
   maxMoveSpeed: 5
   minMoveSpeed: 2
-  deltaSpeed: 0.9
+  deltaSpeed: 10
